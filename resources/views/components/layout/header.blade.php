@@ -1,7 +1,16 @@
 @props([
     'brand' => 'UniAttend',
+    'role' => 'admin',
     'user' => ['name' => 'Amina Yusuf', 'role' => 'Administrator', 'avatar' => 'uniattend/images/avatar-placeholder.svg'],
 ])
+
+@php
+    $base = match ($role) {
+        'super-admin' => '/super-admin',
+        'lecturer' => '/lecturer',
+        default => '/admin',
+    };
+@endphp
 
 <header class="admin-header">
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
@@ -44,11 +53,11 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><h6 class="dropdown-header">Notifications</h6></li>
-                        <li><a class="dropdown-item" href="#">New lecturer account created</a></li>
-                        <li><a class="dropdown-item" href="#">Attendance sync completed</a></li>
-                        <li><a class="dropdown-item" href="#">Low attendance alert &middot; CSC 401</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/admin/lecturers') }}">New lecturer account created</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/admin/attendance') }}">Attendance sync completed</a></li>
+                        <li><a class="dropdown-item" href="{{ url('/admin/reports') }}">Low attendance alert &middot; CSC 401</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item text-center" href="#">View all notifications</a></li>
+                        <li><a class="dropdown-item text-center" href="{{ url('/admin/activity-logs') }}">View all notifications</a></li>
                     </ul>
                 </div>
 
@@ -62,8 +71,8 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li><span class="dropdown-header">{{ $user['role'] }}</span></li>
-                        <li><a class="dropdown-item" href="{{ url('/admin/profile') }}"><i class="bi bi-person me-2"></i>Profile</a></li>
-                        <li><a class="dropdown-item" href="{{ url('/admin/settings') }}"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                        <li><a class="dropdown-item" href="{{ url($base . '/profile') }}"><i class="bi bi-person me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="{{ url($base . '/settings') }}"><i class="bi bi-gear me-2"></i>Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <form method="POST" action="{{ url('/auth/logout') }}" class="px-1">

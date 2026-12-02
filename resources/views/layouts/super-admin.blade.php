@@ -15,7 +15,7 @@
 
     <div class="admin-app">
         <div class="admin-wrapper" id="admin-wrapper">
-            <x-layout.header brand="UniAttend" :user="['name' => 'Super Admin', 'role' => 'Platform Admin', 'avatar' => 'uniattend/images/avatar-placeholder.svg']" />
+            <x-layout.header brand="UniAttend" role="super-admin" :user="['name' => 'Super Admin', 'role' => 'Platform Admin', 'avatar' => 'uniattend/images/avatar-placeholder.svg']" />
             <x-layout.sidebar role="super-admin" />
 
             <main id="main-content" class="admin-main">

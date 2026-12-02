@@ -15,7 +15,7 @@
 
     <div class="admin-app">
         <div class="admin-wrapper" id="admin-wrapper">
-            <x-layout.header brand="UniAttend" :user="['name' => 'Dr. Kwame Mensah', 'role' => 'Lecturer', 'avatar' => 'uniattend/images/avatar-placeholder.svg']" />
+            <x-layout.header brand="UniAttend" role="lecturer" :user="['name' => 'Dr. Kwame Mensah', 'role' => 'Lecturer', 'avatar' => 'uniattend/images/avatar-placeholder.svg']" />
             <x-layout.sidebar role="lecturer" />
 
             <main id="main-content" class="admin-main">

@@ -21,7 +21,10 @@
 
     function setupCanvas(canvas, height) {
         var dpr = window.devicePixelRatio || 1;
-        var width = canvas.clientWidth || canvas.parentElement.clientWidth || 600;
+        var parent = canvas.parentElement;
+        var width = (parent && parent.clientWidth) ? parent.clientWidth : (canvas.clientWidth || 600);
+        if (!width || width < 40) width = 600;
+        canvas.style.width = '100%';
         canvas.width = width * dpr;
         canvas.height = height * dpr;
         canvas.style.height = height + 'px';
@@ -29,6 +32,23 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         return { ctx: ctx, width: width, height: height };
     }
+
+    var resizeObserver = null;
+    function observe(canvas, render) {
+        if (!resizeObserver && typeof ResizeObserver !== 'undefined') {
+            resizeObserver = new ResizeObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    var item = registryMap.get(entry.target);
+                    if (item) item();
+                });
+            });
+        }
+        if (resizeObserver) {
+            registryMap.set(canvas, render);
+            resizeObserver.observe(canvas.parentElement || canvas);
+        }
+    }
+    var registryMap = new WeakMap();
 
     function niceMax(v) {
         if (v <= 0) return 10;
@@ -112,6 +132,7 @@
 
         render();
         registry.push({ canvas: canvas, render: render });
+        observe(canvas, render);
         return { render: render };
     }
 
@@ -148,6 +169,7 @@
 
         render();
         registry.push({ canvas: canvas, render: render });
+        observe(canvas, render);
         return { render: render };
     }
 
@@ -182,6 +204,7 @@
 
         render();
         registry.push({ canvas: canvas, render: render });
+        observe(canvas, render);
         return { render: render };
     }
 

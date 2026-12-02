@@ -16,6 +16,7 @@
     <title>@yield('title', 'Dashboard') &middot; UniAttend</title>
 
     <link rel="stylesheet" crossorigin href="{{ asset('uniattend/css/uniattend.css') }}">
+    <link rel="stylesheet" href="{{ asset('uniattend/css/overrides.css') }}">
 
     <script type="module" src="{{ asset('uniattend/vendor/bootstrap.bundle.js') }}"></script>
     <script src="{{ asset('uniattend/js/shared/app.js') }}" defer></script>

@@ -1,0 +1,25 @@
+/* UniAttend overrides — loaded after uniattend.css. Fixes sidebar scrolling and chart sizing. */
+
+/* Allow the sidebar to scroll when its content is taller than the viewport. */
+.admin-sidebar {
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.admin-sidebar .sidebar-content {
+    min-height: 100%;
+}
+
+/* Keep canvases inside their cards and responsive. */
+.admin-main canvas {
+    display: block;
+    max-width: 100% !important;
+    width: 100% !important;
+}
+
+/* Chart card body should not clip the canvas. */
+.card-body > div[style*="min-height"] {
+    width: 100%;
+    overflow: hidden;
+}

@@ -7,7 +7,7 @@
     <div class="auth-layout">
             <main class="auth-main">
                 <div class="auth-topbar">
-                    <a class="auth-brand" href="./index.html">
+                    <a class="auth-brand" href="{{ url('/') }}">
                         <img src="data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%20role='img'%20aria-label='Metis'%3e%3crect%20width='32'%20height='32'%20rx='7'%20fill='%232563eb'/%3e%3cpath%20d='M6%2025V7h4l6%207%206-7h4v18h-4V13l-5%206h-2l-5-6v12H6z'%20fill='white'/%3e%3c/svg%3e"
                             alt="">
                         <span>Metis</span>
@@ -79,7 +79,7 @@
                         </button>
                     </form>
 
-                    <p class="auth-footnote">Already have an account? <a href="./login.html">Sign in</a></p>
+                    <p class="auth-footnote">Already have an account? <a href="{{ url('/login') }}">Sign in</a></p>
                 </div>
 
                 <p class="auth-legal">Demo template &mdash; no account is created and nothing is sent anywhere.</p>
@@ -242,7 +242,7 @@
                     spinner.classList.remove('d-none');
                     submitText.textContent = 'Creating account\u2026';
                     setTimeout(function () {
-                        window.location.href = './two-factor.html';
+                        window.location.href = '/two-factor-challenge';
                     }, 700);
                 });
             })();

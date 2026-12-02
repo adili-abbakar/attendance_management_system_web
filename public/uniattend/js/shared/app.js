@@ -32,23 +32,51 @@
 
     function initSidebar() {
         var toggle = document.querySelector('[data-sidebar-toggle]');
+        var sidebar = document.getElementById('admin-sidebar');
         var wrapper = document.getElementById('admin-wrapper') || document.body;
         var backdrop = document.querySelector('.sidebar-backdrop');
-        if (!toggle) return;
+        if (!toggle || !sidebar) return;
 
-        function open() { wrapper.classList.add('sidebar-open'); if (backdrop) backdrop.classList.add('show'); }
-        function close() { wrapper.classList.remove('sidebar-open'); if (backdrop) backdrop.classList.remove('show'); }
-        function toggleNav() { wrapper.classList.toggle('sidebar-open'); if (backdrop) backdrop.classList.toggle('show'); }
+        var mobileQuery = window.matchMedia('(max-width: 991.98px)');
+
+        function isMobile() { return mobileQuery.matches; }
+
+        function openMobile() {
+            sidebar.classList.add('show');
+            if (backdrop) backdrop.classList.add('show');
+            toggle.classList.add('is-active');
+        }
+        function closeMobile() {
+            sidebar.classList.remove('show');
+            if (backdrop) backdrop.classList.remove('show');
+            toggle.classList.remove('is-active');
+        }
+        function toggleDesktop() {
+            wrapper.classList.toggle('sidebar-collapsed');
+            toggle.classList.toggle('is-active');
+        }
+        function toggleNav() {
+            if (isMobile()) {
+                if (sidebar.classList.contains('show')) closeMobile(); else openMobile();
+            } else {
+                toggleDesktop();
+            }
+        }
 
         toggle.addEventListener('click', toggleNav);
-        if (backdrop) backdrop.addEventListener('click', close);
+        if (backdrop) backdrop.addEventListener('click', closeMobile);
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') close();
+            if (e.key === 'Escape') closeMobile();
         });
+        // Reset mobile state when switching to desktop.
+        if (mobileQuery.addEventListener) {
+            mobileQuery.addEventListener('change', function (e) { if (!e.matches) closeMobile(); });
+        }
+
         window.UniAttend = window.UniAttend || {};
         window.UniAttend.toggleSidebar = toggleNav;
-        window.UniAttend.openSidebar = open;
-        window.UniAttend.closeSidebar = close;
+        window.UniAttend.openSidebar = openMobile;
+        window.UniAttend.closeSidebar = closeMobile;
     }
 
     function initFullscreen() {

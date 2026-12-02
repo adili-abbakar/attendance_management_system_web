@@ -1,230 +1,95 @@
+@props(['role' => 'admin'])
+
+@php
+    $nav = [
+        'super-admin' => [
+            ['label' => 'Dashboard', 'icon' => 'bi-speedometer2', 'path' => '/super-admin/dashboard'],
+            ['label' => 'Institutions', 'icon' => 'bi-building', 'path' => '/super-admin/institutions'],
+            ['label' => 'Administrators', 'icon' => 'bi-person-badge', 'path' => '/super-admin/administrators'],
+            ['label' => 'Activity Logs', 'icon' => 'bi-clock-history', 'path' => '/super-admin/activity-logs'],
+            ['label' => 'Settings', 'icon' => 'bi-gear', 'path' => '/super-admin/settings'],
+        ],
+        'admin' => [
+            ['label' => 'Dashboard', 'icon' => 'bi-speedometer2', 'path' => '/admin/dashboard'],
+            ['label' => 'Academic Sessions', 'icon' => 'bi-calendar-range', 'path' => '/admin/academic-sessions'],
+            ['label' => 'Academic Structure', 'icon' => 'bi-diagram-3', 'children' => [
+                ['label' => 'Faculties', 'icon' => 'bi-tree', 'path' => '/admin/faculties'],
+                ['label' => 'Departments', 'icon' => 'bi-buildings', 'path' => '/admin/departments'],
+                ['label' => 'Levels', 'icon' => 'bi-bar-chart-steps', 'path' => '/admin/levels'],
+            ]],
+            ['label' => 'Students', 'icon' => 'bi-people', 'path' => '/admin/students'],
+            ['label' => 'Lecturers', 'icon' => 'bi-person-workspace', 'path' => '/admin/lecturers'],
+            ['label' => 'Courses', 'icon' => 'bi-book', 'path' => '/admin/courses'],
+            ['label' => 'Course Enrolments', 'icon' => 'bi-person-plus', 'path' => '/admin/course-enrolments'],
+            ['label' => 'Attendance', 'icon' => 'bi-clipboard-check', 'path' => '/admin/attendance'],
+            ['label' => 'Reports', 'icon' => 'bi-file-earmark-text', 'path' => '/admin/reports'],
+            ['label' => 'Data Management', 'icon' => 'bi-arrow-down-up', 'path' => '/admin/data-management'],
+            ['label' => 'Roles & Permissions', 'icon' => 'bi-shield-lock', 'path' => '/admin/roles'],
+            ['label' => 'Activity Logs', 'icon' => 'bi-clock-history', 'path' => '/admin/activity-logs'],
+            ['label' => 'Settings', 'icon' => 'bi-gear', 'path' => '/admin/settings'],
+            ['label' => 'My Profile', 'icon' => 'bi-person-circle', 'path' => '/admin/profile'],
+        ],
+        'lecturer' => [
+            ['label' => 'Dashboard', 'icon' => 'bi-speedometer2', 'path' => '/lecturer/dashboard'],
+            ['label' => 'My Courses', 'icon' => 'bi-book', 'path' => '/lecturer/courses'],
+            ['label' => 'My Attendance', 'icon' => 'bi-clipboard-check', 'path' => '/lecturer/attendance'],
+            ['label' => 'My Profile', 'icon' => 'bi-person-circle', 'path' => '/lecturer/profile'],
+        ],
+    ];
+
+    $items = $nav[$role] ?? $nav['admin'];
+    $current = trim(request()->path(), '/');
+    $isActive = function ($path) use ($current) {
+        $path = trim($path, '/');
+        return $current === $path || str_starts_with($current, $path . '/');
+    };
+@endphp
+
 <aside class="admin-sidebar" id="admin-sidebar">
     <div class="sidebar-content">
         <nav class="sidebar-nav">
             <ul class="nav flex-column">
-                <li class="nav-item">
-                    <a class="nav-link active" href="./index.html">
-                        <i class="bi bi-speedometer2"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link"
-                        href="https://dashboardpack.com/?utm_source=metis&amp;utm_medium=sidebar&amp;utm_campaign=go_pro_metis"
-                        target="_blank" rel="noopener">
-                        <i class="bi bi-rocket-takeoff"></i>
-                        <span>Go Pro</span>
-                        <span class="badge bg-danger rounded-pill ms-auto">Hot</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./analytics.html">
-                        <i class="bi bi-graph-up"></i>
-                        <span>Analytics</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./users.html">
-                        <i class="bi bi-people"></i>
-                        <span>Users</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./products.html">
-                        <i class="bi bi-box"></i>
-                        <span>Products</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./orders.html">
-                        <i class="bi bi-bag-check"></i>
-                        <span>Orders</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./forms.html">
-                        <i class="bi bi-ui-checks"></i>
-                        <span>Forms</span>
-                        <span class="badge bg-success rounded-pill ms-auto">New</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#elementsSubmenu"
-                        aria-expanded="false">
-                        <i class="bi bi-puzzle"></i>
-                        <span>Elements</span>
-                        <span class="badge bg-primary rounded-pill ms-2 me-2">New</span>
-                        <i class="bi bi-chevron-down ms-auto"></i>
-                    </a>
-                    <div class="collapse" id="elementsSubmenu">
-                        <ul class="nav nav-submenu">
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements.html">
-                                    <i class="bi bi-grid"></i>
-                                    <span>Overview</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-buttons.html">
-                                    <i class="bi bi-square"></i>
-                                    <span>Buttons</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-alerts.html">
-                                    <i class="bi bi-exclamation-triangle"></i>
-                                    <span>Alerts</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-badges.html">
-                                    <i class="bi bi-award"></i>
-                                    <span>Badges</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-cards.html">
-                                    <i class="bi bi-card-text"></i>
-                                    <span>Cards</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-modals.html">
-                                    <i class="bi bi-window"></i>
-                                    <span>Modals</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-forms.html">
-                                    <i class="bi bi-ui-checks"></i>
-                                    <span>Forms</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./elements-tables.html">
-                                    <i class="bi bi-table"></i>
-                                    <span>Tables</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./reports.html">
-                        <i class="bi bi-file-earmark-text"></i>
-                        <span>Reports</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./messages.html">
-                        <i class="bi bi-chat-dots"></i>
-                        <span>Messages</span>
-                        <span class="badge bg-danger rounded-pill ms-auto">3</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./calendar.html">
-                        <i class="bi bi-calendar-event"></i>
-                        <span>Calendar</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./files.html">
-                        <i class="bi bi-folder2-open"></i>
-                        <span>Files</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#pagesSubmenu"
-                        aria-expanded="false" aria-controls="pagesSubmenu">
-                        <i class="bi bi-file-earmark"></i>
-                        <span>Pages</span>
-                        <i class="bi bi-chevron-down ms-auto"></i>
-                    </a>
-                    <div class="collapse" id="pagesSubmenu">
-                        <ul class="nav nav-submenu">
-                            <li class="nav-item">
-                                <a class="nav-link" href="./login.html">
-                                    <i class="bi bi-box-arrow-in-right"></i>
-                                    <span>Sign in</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./register.html">
-                                    <i class="bi bi-person-plus"></i>
-                                    <span>Create account</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./forgot-password.html">
-                                    <i class="bi bi-envelope"></i>
-                                    <span>Forgot password</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./reset-password.html">
-                                    <i class="bi bi-key"></i>
-                                    <span>Reset password</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./two-factor.html">
-                                    <i class="bi bi-shield-lock"></i>
-                                    <span>Two-step verification</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./lock-screen.html">
-                                    <i class="bi bi-lock"></i>
-                                    <span>Lock screen</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./404.html">
-                                    <i class="bi bi-exclamation-circle"></i>
-                                    <span>404 not found</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./500.html">
-                                    <i class="bi bi-exclamation-triangle"></i>
-                                    <span>500 server error</span>
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="./maintenance.html">
-                                    <i class="bi bi-tools"></i>
-                                    <span>Maintenance</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-                <li class="nav-item mt-3">
-                    <small class="text-muted px-3 text-uppercase fw-bold">Admin</small>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./settings.html">
-                        <i class="bi bi-gear"></i>
-                        <span>Settings</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./security.html">
-                        <i class="bi bi-shield-check"></i>
-                        <span>Security</span>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="./help.html">
-                        <i class="bi bi-question-circle"></i>
-                        <span>Help & Support</span>
-                    </a>
-                </li>
+                @foreach ($items as $item)
+                    @if (!empty($item['children']))
+                        @php
+                            $childActive = collect($item['children'])->contains(fn ($c) => $isActive($c['path']));
+                            $menuId = 'submenu-' . \Illuminate\Support\Str::slug($item['label']);
+                        @endphp
+                        <li class="nav-item">
+                            <a class="nav-link {{ $childActive ? 'active' : '' }}" href="#"
+                                data-bs-toggle="collapse" data-bs-target="#{{ $menuId }}"
+                                aria-expanded="{{ $childActive ? 'true' : 'false' }}">
+                                <i class="bi {{ $item['icon'] }}"></i>
+                                <span>{{ $item['label'] }}</span>
+                                <i class="bi bi-chevron-down ms-auto"></i>
+                            </a>
+                            <div class="collapse {{ $childActive ? 'show' : '' }}" id="{{ $menuId }}">
+                                <ul class="nav nav-submenu">
+                                    @foreach ($item['children'] as $child)
+                                        <li class="nav-item">
+                                            <a class="nav-link {{ $isActive($child['path']) ? 'active' : '' }}"
+                                                href="{{ url($child['path']) }}">
+                                                <i class="bi {{ $child['icon'] }}"></i>
+                                                <span>{{ $child['label'] }}</span>
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </li>
+                    @else
+                        <li class="nav-item">
+                            <a class="nav-link {{ $isActive($item['path']) ? 'active' : '' }}"
+                                href="{{ url($item['path']) }}">
+                                <i class="bi {{ $item['icon'] }}"></i>
+                                <span>{{ $item['label'] }}</span>
+                            </a>
+                        </li>
+                    @endif
+                @endforeach
             </ul>
         </nav>
     </div>
 </aside>
 
-<!-- Sidebar Backdrop (mobile overlay) -->
 <div class="sidebar-backdrop" aria-hidden="true"></div>

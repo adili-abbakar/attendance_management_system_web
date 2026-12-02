@@ -30,7 +30,7 @@ class LoginController extends Controller
             Auth::login($user);
             return redirect()->route('dashboard');
         } else {
-            return redirect()->back()->withErrors(['error' => 'Invalid credentials']);
+            return redirect()->back()->withErrors(['email' => 'Invalid credentials']);
         }
     }
 

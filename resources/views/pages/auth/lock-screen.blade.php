@@ -1,95 +1,88 @@
-<!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="referrer" content="strict-origin-when-cross-origin">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta name="description" content="Unlock your session.">
-    <meta name="robots" content="noindex">
+@extends('layouts.guest')
 
-    <link rel="icon" type="image/svg+xml" href="./assets/favicon-B1-NXkMJ.svg">
-    <link rel="icon" type="image/png" href="./assets/favicon-DiW6HRCs.png">
+@section('title', 'Lock screen')
 
-    <title>Locked &middot; Metis</title>
-
-    <meta name="theme-color" content="#2563eb">
-    <link rel="manifest" href="./assets/manifest-D0qHSrzp.json">
-  <script type="module" crossorigin src="./assets/main-BNn7gkAv.js"></script>
-  <script type="module" crossorigin src="./assets/rolldown-runtime-XKyaHtl9.js"></script>
-  <script type="module" crossorigin src="./assets/vendor-ui-Bygqz38G.js"></script>
-  <script type="module" crossorigin src="./assets/password-strength-CR79XtXF.js"></script>
-  <script type="module" crossorigin src="./assets/auth-B1r5dJZc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-G_CDnMN9.css">
-</head>
-
-<body data-page="lock-screen">
+@section('page-content')
     <div class="auth-layout">
         <main class="auth-main">
             <div class="auth-topbar">
-                <a class="auth-brand" href="./index.html">
-                    <img src="data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%20role='img'%20aria-label='Metis'%3e%3crect%20width='32'%20height='32'%20rx='7'%20fill='%232563eb'/%3e%3cpath%20d='M6%2025V7h4l6%207%206-7h4v18h-4V13l-5%206h-2l-5-6v12H6z'%20fill='white'/%3e%3c/svg%3e" alt="">
-                    <span>Metis</span>
+                <a class="auth-brand" href="{{ url('/') }}">
+                    <img src="data:image/svg+xml,%3csvg%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3e%3crect%20width='32'%20height='32'%20rx='7'%20fill='%232563eb'/%3e%3cpath%20d='M6%2025V7h4l6%207%006-7h4v18h-4V13l-5%206h-2l-5-6v12H6z'%20fill='white'/%3e%3c/svg%3e"
+                        alt="">
+                    <span>UniAttend</span>
                 </a>
-                <button type="button" class="btn btn-sm btn-outline-secondary" data-theme-toggle aria-label="Toggle colour theme">
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="UniAttend.toggleTheme()"
+                    aria-label="Toggle colour theme">
                     <i class="bi bi-sun-fill theme-icon-light"></i>
                     <i class="bi bi-moon-fill theme-icon-dark d-none"></i>
                 </button>
             </div>
 
-            <div class="auth-body" x-data="lockScreenForm()">
-                <div class="text-center">
-                    <div class="auth-avatar"><i class="bi bi-lock"></i></div>
-                    <div class="auth-heading">
-                        <h1>Screen locked</h1>
-                        <p>Signed in as <strong>john@example.com</strong>. Enter your password to pick up where you left off.</p>
-                    </div>
+            <div class="auth-body">
+                <div class="auth-heading text-center">
+                    <img src="{{ asset('uniattend/images/avatar-placeholder.svg') }}" alt="Avatar" width="64"
+                        height="64" class="rounded-circle mb-3">
+                    <h1>Screen locked</h1>
+                    <p>Enter your password to unlock your session.</p>
                 </div>
 
-                <form class="auth-form" @submit.prevent="submit" novalidate>
-                    <div class="mb-4">
-                        <label class="form-label visually-hidden" for="lock-password">Password</label>
+                <form class="auth-form" id="lock-form" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label" for="lock-password">Password</label>
                         <div class="auth-password">
-                            <input :type="showPassword ? 'text' : 'password'" class="form-control" id="lock-password"
-                                   autocomplete="current-password" x-model="form.password"
-                                   :class="error ? 'is-invalid' : ''" placeholder="Password" required autofocus>
-                            <button type="button" class="auth-password-toggle" @click="togglePassword"
-                                    :aria-label="showPassword ? 'Hide password' : 'Show password'">
-                                <i class="bi" :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                            <input type="password" class="form-control" id="lock-password"
+                                autocomplete="current-password" placeholder="Enter your password" required>
+                            <button type="button" class="auth-password-toggle" data-toggle-password
+                                data-target="#lock-password" aria-label="Show password">
+                                <i class="bi bi-eye"></i>
                             </button>
-                            <div class="invalid-feedback" x-text="error"></div>
+                            <div class="invalid-feedback" id="lock-password-error"></div>
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary w-100" :disabled="submitting">
-                        <span class="spinner-border spinner-border-sm me-2" x-show="submitting" x-cloak aria-hidden="true"></span>
-                        <span x-text="submitting ? 'Unlocking\u2026' : 'Unlock'">Unlock</span>
+                    <button type="submit" class="btn btn-primary w-100" id="lock-submit">
+                        <span class="spinner-border spinner-border-sm me-2 d-none" id="lock-spinner"
+                            aria-hidden="true"></span>
+                        <span id="lock-submit-text">Unlock</span>
                     </button>
                 </form>
 
-                <p class="auth-footnote">Not you? <a href="./login.html">Sign in as someone else</a></p>
+                <p class="auth-footnote"><a href="{{ url('/login') }}">Sign in as a different user</a></p>
             </div>
 
-            <p class="auth-legal">Demo template &mdash; any password unlocks.</p>
+            <p class="auth-legal">UniAttend &mdash; University Attendance Management System.</p>
         </main>
 
         <aside class="auth-aside">
             <div class="auth-aside-inner">
-                <p class="auth-quote">Everything the admin layer needs, and nothing it doesn't.</p>
+                <p class="auth-quote">Your session is locked to protect your institution's data.</p>
                 <ul class="auth-points">
-                    <li><i class="bi bi-check"></i><span>30 pages built on Bootstrap 5.3 &mdash; no jQuery, no globals, no build-time surprises.</span></li>
-                    <li><i class="bi bi-check"></i><span>Zero third-party runtime requests. Fonts, icons and charts are all self-hosted, so it runs offline and behind a strict CSP.</span></li>
-                    <li><i class="bi bi-check"></i><span>Light and dark themes that are each designed, not colour-flipped.</span></li>
-                    <li><i class="bi bi-check"></i><span>Every page is smoke-tested in a real browser on each commit.</span></li>
+                    <li><i class="bi bi-check"></i><span>Unlock with your password to continue where you left off.</span></li>
                 </ul>
-                <dl class="auth-stats">
-                    <div><dt>30</dt><dd>Pages</dd></div>
-                    <div><dt>0</dt><dd>CDN calls</dd></div>
-                    <div><dt>MIT</dt><dd>Licence</dd></div>
-                </dl>
             </div>
         </aside>
     </div>
 
-</body>
-</html>
+    @push('scripts')
+        <script>
+            (function () {
+                var form = document.getElementById('lock-form');
+                if (!form) return;
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var pw = document.getElementById('lock-password');
+                    var err = document.getElementById('lock-password-error');
+                    if (!pw.value) {
+                        err.textContent = 'Enter your password.';
+                        pw.classList.add('is-invalid');
+                        return;
+                    }
+                    pw.classList.remove('is-invalid');
+                    err.textContent = '';
+                    // TODO: connect backend (verify password). Demo: return to dashboard.
+                    window.location.href = '/admin/dashboard';
+                });
+            })();
+        </script>
+    @endpush
+@endsection

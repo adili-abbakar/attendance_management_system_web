@@ -4,8 +4,7 @@
 
 @section('page-content')
 
-    <body data-page="register">
-        <div class="auth-layout">
+    <div class="auth-layout">
             <main class="auth-main">
                 <div class="auth-topbar">
                     <a class="auth-brand" href="./index.html">
@@ -20,65 +19,63 @@
                     </button>
                 </div>
 
-                <div class="auth-body" x-data="registerForm()">
+                <div class="auth-body">
                     <div class="auth-heading">
                         <h1>Create your account</h1>
                         <p>Free while the workspace is in trial. No card needed.</p>
                     </div>
 
-                    <form class="auth-form" @submit.prevent="submit" novalidate>
+                    <form class="auth-form" id="register-form" novalidate>
                         <div class="mb-3">
                             <label class="form-label" for="register-name">Full name</label>
                             <input type="text" class="form-control" id="register-name" autocomplete="name"
-                                x-model="form.name" :class="fieldClass('name')" placeholder="Ada Lovelace" required>
-                            <div class="invalid-feedback" x-text="errors.name"></div>
+                                placeholder="Ada Lovelace" required>
+                            <div class="invalid-feedback" id="register-name-error"></div>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label" for="register-email">Work email</label>
                             <input type="email" class="form-control" id="register-email" autocomplete="username"
-                                x-model="form.email" :class="fieldClass('email')" placeholder="you@company.com" required>
-                            <div class="invalid-feedback" x-text="errors.email"></div>
+                                placeholder="you@company.com" required>
+                            <div class="invalid-feedback" id="register-email-error"></div>
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label" for="register-password">Password</label>
                             <div class="auth-password">
-                                <input :type="showPassword ? 'text' : 'password'" class="form-control"
-                                    id="register-password" autocomplete="new-password" x-model="form.password"
-                                    :class="fieldClass('password')" placeholder="At least 8 characters" required>
-                                <button type="button" class="auth-password-toggle" @click="togglePassword"
-                                    :aria-label="showPassword ? 'Hide password' : 'Show password'">
-                                    <i class="bi" :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                                <input type="password" class="form-control" id="register-password"
+                                    autocomplete="new-password" placeholder="At least 8 characters" required>
+                                <button type="button" class="auth-password-toggle" id="register-toggle"
+                                    aria-label="Show password">
+                                    <i class="bi bi-eye" id="register-toggle-icon"></i>
                                 </button>
-                                <div class="invalid-feedback" x-text="errors.password"></div>
+                                <div class="invalid-feedback" id="register-password-error"></div>
                             </div>
                             <div class="auth-strength" aria-hidden="true">
-                                <span :class="segmentClass(0)"></span>
-                                <span :class="segmentClass(1)"></span>
-                                <span :class="segmentClass(2)"></span>
-                                <span :class="segmentClass(3)"></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
                             </div>
                             <div class="form-text d-flex justify-content-between">
                                 <span>Mix upper and lower case, a number and a symbol.</span>
-                                <span x-text="form.password ? strength.text : ''" aria-live="polite"></span>
+                                <span id="register-strength-text" aria-live="polite"></span>
                             </div>
                         </div>
 
                         <div class="form-check mb-4">
-                            <input class="form-check-input" type="checkbox" id="register-terms" x-model="form.terms"
-                                :class="fieldClass('terms')">
+                            <input class="form-check-input" type="checkbox" id="register-terms">
                             <label class="form-check-label small" for="register-terms">
                                 I agree to the <a href="#">terms of service</a> and <a href="#">privacy
                                     policy</a>.
                             </label>
-                            <div class="invalid-feedback d-block" x-show="errors.terms" x-cloak x-text="errors.terms"></div>
+                            <div class="invalid-feedback d-block" id="register-terms-error"></div>
                         </div>
 
-                        <button type="submit" class="btn btn-primary w-100" :disabled="submitting">
-                            <span class="spinner-border spinner-border-sm me-2" x-show="submitting" x-cloak
+                        <button type="submit" class="btn btn-primary w-100" id="register-submit">
+                            <span class="spinner-border spinner-border-sm me-2 d-none" id="register-spinner"
                                 aria-hidden="true"></span>
-                            <span x-text="submitting ? 'Creating account\u2026' : 'Create account'">Create account</span>
+                            <span id="register-submit-text">Create account</span>
                         </button>
                     </form>
 
@@ -119,5 +116,135 @@
             </aside>
         </div>
 
-    </body>
+        {{-- Plain JavaScript for the register form. No Alpine, no backend. --}}
+        <script>
+            (function () {
+                var form = document.getElementById('register-form');
+                var name = document.getElementById('register-name');
+                var email = document.getElementById('register-email');
+                var password = document.getElementById('register-password');
+                var terms = document.getElementById('register-terms');
+                var nameError = document.getElementById('register-name-error');
+                var emailError = document.getElementById('register-email-error');
+                var passwordError = document.getElementById('register-password-error');
+                var termsError = document.getElementById('register-terms-error');
+                var toggle = document.getElementById('register-toggle');
+                var toggleIcon = document.getElementById('register-toggle-icon');
+                var strengthText = document.getElementById('register-strength-text');
+                var segments = document.querySelectorAll('.auth-strength span');
+                var submitText = document.getElementById('register-submit-text');
+                var spinner = document.getElementById('register-spinner');
+
+                // Show or hide a field error message.
+                function setError(input, errorEl, message) {
+                    if (message) {
+                        errorEl.textContent = message;
+                        input.classList.add('is-invalid');
+                    } else {
+                        errorEl.textContent = '';
+                        input.classList.remove('is-invalid');
+                    }
+                }
+
+                // Very simple password strength: score 0 to 4.
+                function scorePassword(value) {
+                    var score = 0;
+                    if (value.length >= 8) score++;
+                    if (/[a-z]/.test(value) && /[A-Z]/.test(value)) score++;
+                    if (/[0-9]/.test(value)) score++;
+                    if (/[^A-Za-z0-9]/.test(value)) score++;
+                    return score;
+                }
+
+                function updateStrength() {
+                    var score = scorePassword(password.value);
+                    var color = 'bg-danger';
+                    var text = 'Very weak';
+                    if (score === 2) { color = 'bg-warning'; text = 'Weak'; }
+                    if (score === 3) { color = 'bg-info'; text = 'Good'; }
+                    if (score === 4) { color = 'bg-success'; text = 'Strong'; }
+
+                    for (var i = 0; i < segments.length; i++) {
+                        segments[i].className = i < score ? color : '';
+                    }
+                    strengthText.textContent = password.value ? text : '';
+                }
+
+                // Show / hide the password.
+                toggle.addEventListener('click', function () {
+                    if (password.type === 'password') {
+                        password.type = 'text';
+                        toggleIcon.className = 'bi bi-eye-slash';
+                        toggle.setAttribute('aria-label', 'Hide password');
+                    } else {
+                        password.type = 'password';
+                        toggleIcon.className = 'bi bi-eye';
+                        toggle.setAttribute('aria-label', 'Show password');
+                    }
+                });
+
+                // Update the strength meter while typing.
+                password.addEventListener('input', updateStrength);
+
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+
+                    var nameValue = name.value.trim();
+                    var emailValue = email.value.trim();
+                    var passwordValue = password.value;
+                    var valid = true;
+
+                    // Validate full name.
+                    if (!nameValue) {
+                        setError(name, nameError, 'Enter your full name.');
+                        valid = false;
+                    } else {
+                        setError(name, nameError, '');
+                    }
+
+                    // Validate email.
+                    if (!emailValue) {
+                        setError(email, emailError, 'Enter your email address.');
+                        valid = false;
+                    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+                        setError(email, emailError, 'That does not look like an email address.');
+                        valid = false;
+                    } else {
+                        setError(email, emailError, '');
+                    }
+
+                    // Validate password.
+                    if (!passwordValue) {
+                        setError(password, passwordError, 'Choose a password.');
+                        valid = false;
+                    } else if (passwordValue.length < 8) {
+                        setError(password, passwordError, 'Use at least 8 characters.');
+                        valid = false;
+                    } else {
+                        setError(password, passwordError, '');
+                    }
+
+                    // Validate terms checkbox.
+                    if (!terms.checked) {
+                        termsError.textContent = 'You need to accept the terms to continue.';
+                        valid = false;
+                    } else {
+                        termsError.textContent = '';
+                    }
+
+                    if (!valid) {
+                        return;
+                    }
+
+                    // TODO: connect your backend here (POST name + email + password).
+
+                    // Demo behaviour: go to the next step after a short delay.
+                    spinner.classList.remove('d-none');
+                    submitText.textContent = 'Creating account\u2026';
+                    setTimeout(function () {
+                        window.location.href = './two-factor.html';
+                    }, 700);
+                });
+            })();
+        </script>
 @endsection

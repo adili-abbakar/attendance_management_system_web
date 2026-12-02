@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 
-require __DIR__ . '/auth.php';
-require __DIR__ . '/admin.php';
-require __DIR__ . '/lecturer.php';
+require __DIR__ . '/web/auth.php';
+require __DIR__ . '/web/admin.php';
+require __DIR__ . '/web/public.php';
+require __DIR__ . '/web/lecturer.php';

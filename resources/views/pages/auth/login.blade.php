@@ -3,6 +3,7 @@
 @section('title', 'Login')
 
 @section('page-content')
+
     <body data-page="login">
         <div class="auth-layout">
             <main class="auth-main">
@@ -32,7 +33,7 @@
                     <form class="auth-form" @submit.prevent="submit" novalidate>
                         <div class="mb-3">
                             <label class="form-label" for="login-email">Email address</label>
-                            <input type="email" class="form-control" id="login-email" autocomplete="username"
+                            <input type="email" name="email" class="form-control" id="login-email" autocomplete="email"
                                 x-model="form.email" :class="fieldClass('email')" placeholder="you@company.com" required>
                             <div class="invalid-feedback" x-text="errors.email"></div>
                         </div>
@@ -44,8 +45,8 @@
                             </div>
                             <div class="auth-password">
                                 <input :type="showPassword ? 'text' : 'password'" class="form-control" id="login-password"
-                                    autocomplete="current-password" x-model="form.password" :class="fieldClass('password')"
-                                    placeholder="Enter your password" required>
+                                    name="password" autocomplete="current-password" x-model="form.password"
+                                    :class="fieldClass('password')" placeholder="Enter your password" required>
                                 <button type="button" class="auth-password-toggle" @click="togglePassword"
                                     :aria-label="showPassword ? 'Hide password' : 'Show password'">
                                     <i class="bi" :class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>

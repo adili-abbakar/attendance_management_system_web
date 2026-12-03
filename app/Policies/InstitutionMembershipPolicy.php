@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-
+use App\Enums\AccountStatus;
 use App\Models\InstitutionMembership;
 use App\Models\User;
 
@@ -13,7 +13,7 @@ class InstitutionMembershipPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->is_super_admin;
+        return $user->is_super_user;
     }
 
     /**
@@ -21,7 +21,7 @@ class InstitutionMembershipPolicy
      */
     public function view(User $user, InstitutionMembership $institutionMembership): bool
     {
-        return $user->is_super_admin
+        return $user->is_super_user && $user->status === AccountStatus::ACTIVE
             || $user->memberships()
             ->where('institution_id', $institutionMembership->institution_id)
             ->where('status', 'active')
@@ -33,7 +33,7 @@ class InstitutionMembershipPolicy
      */
     public function create(User $user, int $institutionId): bool
     {
-        return $user->is_super_admin
+        return $user->is_super_user && $user->status === AccountStatus::ACTIVE
             || $user->memberships()
             ->where('institution_id', $institutionId)
             ->where('role', 'admin')
@@ -46,7 +46,7 @@ class InstitutionMembershipPolicy
      */
     public function update(User $user, InstitutionMembership $institutionMembership): bool
     {
-        return $user->is_super_admin
+        return $user->is_super_user && $user->status === AccountStatus::ACTIVE
             || $user->memberships()
             ->where('institution_id', $institutionMembership->institution_id)
             ->where('role', 'admin')
@@ -59,7 +59,7 @@ class InstitutionMembershipPolicy
      */
     public function delete(User $user, InstitutionMembership $institutionMembership): bool
     {
-        return $user->is_super_admin
+        return $user->is_super_user && $user->status === AccountStatus::ACTIVE
             || $user->memberships()
             ->where('institution_id', $institutionMembership->institution_id)
             ->where('role', 'admin')

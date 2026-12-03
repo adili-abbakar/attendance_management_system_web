@@ -19,7 +19,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'is_super_admin',
+        'is_super_user',
         'status',
     ];
 
@@ -28,7 +28,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'is_super_admin' => 'boolean',
+            'is_super_user' => 'boolean',
             'status' => AccountStatus::class,
         ];
     }

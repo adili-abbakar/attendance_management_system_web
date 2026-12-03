@@ -1,7 +1,7 @@
-
 <?php
 
 namespace App\Policies;
+
 
 use App\Models\InstitutionMembership;
 use App\Models\User;

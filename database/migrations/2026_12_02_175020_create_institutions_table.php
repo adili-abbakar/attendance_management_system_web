@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('phone')->unique();
             $table->string('state')->nullable();
             $table->string('country')->nullable();
-            $table->enum('status', ['active', 'inactive'])->default('active');
+            $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
             $table->text('address');
             $table->timestamps();
         });

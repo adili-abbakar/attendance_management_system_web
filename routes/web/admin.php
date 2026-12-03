@@ -2,8 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Route::middleware(['auth', 'verified'])
-Route::middleware(['guest'])
+Route::middleware(['auth', 'verified'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {

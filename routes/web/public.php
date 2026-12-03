@@ -1,7 +1,6 @@
 <?php
 
-use App\Http\Controllers\Web\Dashboard\DashboardController;
+use App\Http\Controllers\Web\LandingPageController;
 use Illuminate\Support\Facades\Route;
 
-
-Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+Route::get('/', [LandingPageController::class, 'index'])->name('home');

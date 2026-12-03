@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\InstitutionStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class Institution extends Model
@@ -16,6 +17,13 @@ class Institution extends Model
         'status',
         'address'
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => InstitutionStatus::class,
+        ];
+    }
 
     public function memberships()
     {

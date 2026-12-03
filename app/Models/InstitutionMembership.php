@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\InstitutionRole;
+use App\Enums\MembershipStatus;
 use Illuminate\Database\Eloquent\Model;
 
 class InstitutionMembership extends Model
@@ -13,6 +15,15 @@ class InstitutionMembership extends Model
         'status',
         'joined_at'
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'joined_at' => 'datetime',
+            'status' => MembershipStatus::class,
+            'role' => InstitutionRole::class,
+        ];
+    }
 
     public function user()
     {

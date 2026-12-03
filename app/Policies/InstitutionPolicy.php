@@ -16,8 +16,7 @@ class InstitutionPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->is_super_user
-            && $user->status === AccountStatus::ACTIVE;
+        return $this->isActiveSuperUser($user);
     }
 
     /**
@@ -25,7 +24,7 @@ class InstitutionPolicy
      */
     public function view(User $user, Institution $institution): bool
     {
-        if ($user->status !== AccountStatus::ACTIVE) {
+        if (!$this->isActiveUser($user)) {
             return false;
         }
 
@@ -33,18 +32,19 @@ class InstitutionPolicy
             return true;
         }
 
-        return $institution->status === InstitutionStatus::ACTIVE
-            && $user->memberships()
-            ->where('institution_id', $institution->id)
-            ->where('role', InstitutionRole::ADMIN->value)
-            ->where('status', MembershipStatus::ACTIVE->value)
-            ->exists()
-            || $institution->status === InstitutionStatus::ACTIVE
-            && $user->memberships()
-            ->where('institution_id', $institution->id)
-            ->where('role', InstitutionRole::LECTURER->value)
-            ->where('status', MembershipStatus::ACTIVE->value)
-            ->exists();
+        if ($institution->status !== InstitutionStatus::ACTIVE) {
+            return false;
+        }
+
+        return $this->hasActiveInstitutionRole(
+            $user,
+            $institution,
+            InstitutionRole::ADMIN
+        ) || $this->hasActiveInstitutionRole(
+            $user,
+            $institution,
+            InstitutionRole::LECTURER
+        );
     }
 
     /**
@@ -52,8 +52,7 @@ class InstitutionPolicy
      */
     public function create(User $user): bool
     {
-        return $user->is_super_user
-            && $user->status === AccountStatus::ACTIVE;
+        return $this->isActiveSuperUser($user);
     }
 
     /**
@@ -61,7 +60,7 @@ class InstitutionPolicy
      */
     public function update(User $user, Institution $institution): bool
     {
-        if ($user->status !== AccountStatus::ACTIVE) {
+        if (!$this->isActiveUser($user)) {
             return false;
         }
 
@@ -70,11 +69,11 @@ class InstitutionPolicy
         }
 
         return $institution->status === InstitutionStatus::ACTIVE
-            && $user->memberships()
-            ->where('institution_id', $institution->id)
-            ->where('role', InstitutionRole::ADMIN->value)
-            ->where('status', MembershipStatus::ACTIVE->value)
-            ->exists();
+            && $this->hasActiveInstitutionRole(
+                $user,
+                $institution,
+                InstitutionRole::ADMIN
+            );
     }
 
     /**
@@ -82,8 +81,7 @@ class InstitutionPolicy
      */
     public function delete(User $user, Institution $institution): bool
     {
-        return $user->is_super_user
-            && $user->status === AccountStatus::ACTIVE;
+        return $this->isActiveSuperUser($user);
     }
 
     /**
@@ -91,7 +89,7 @@ class InstitutionPolicy
      */
     public function manageMembers(User $user, Institution $institution): bool
     {
-        if ($user->status !== AccountStatus::ACTIVE) {
+        if (!$this->isActiveUser($user)) {
             return false;
         }
 
@@ -100,11 +98,11 @@ class InstitutionPolicy
         }
 
         return $institution->status === InstitutionStatus::ACTIVE
-            && $user->memberships()
-            ->where('institution_id', $institution->id)
-            ->where('role', InstitutionRole::ADMIN->value)
-            ->where('status', MembershipStatus::ACTIVE->value)
-            ->exists();
+            && $this->hasActiveInstitutionRole(
+                $user,
+                $institution,
+                InstitutionRole::ADMIN
+            );
     }
 
     /**
@@ -112,7 +110,37 @@ class InstitutionPolicy
      */
     public function forceDelete(User $user, Institution $institution): bool
     {
-        return $user->is_super_user
-            && $user->status === AccountStatus::ACTIVE;
+        return $this->isActiveSuperUser($user);
+    }
+
+    /**
+     * Check whether the user's account is active.
+     */
+    private function isActiveUser(User $user): bool
+    {
+        return $user->status === AccountStatus::ACTIVE;
+    }
+
+    /**
+     * Check whether the user is an active Super User.
+     */
+    private function isActiveSuperUser(User $user): bool
+    {
+        return $user->is_super_user && $this->isActiveUser($user);
+    }
+
+    /**
+     * Check whether the user has an active role in an institution.
+     */
+    private function hasActiveInstitutionRole(
+        User $user,
+        Institution $institution,
+        InstitutionRole $role
+    ): bool {
+        return $user->memberships()
+            ->where('institution_id', $institution->id)
+            ->where('role', $role->value)
+            ->where('status', MembershipStatus::ACTIVE->value)
+            ->exists();
     }
 }

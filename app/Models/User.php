@@ -22,11 +22,26 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'is_super_admin',
+        'status'
+    ];
+
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function memberships()
+    {
+        return $this->hasMany(InstitutionMembership::class);
     }
 }

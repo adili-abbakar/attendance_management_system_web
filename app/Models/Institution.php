@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\InstitutionStatus;
 use App\Models\Concerns\HasUuid;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Institution extends Model
 {

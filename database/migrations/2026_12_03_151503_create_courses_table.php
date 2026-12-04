@@ -14,12 +14,13 @@ return new class extends Migration
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
             $table->string("uuid", 36)->unique()->after("id");
-            $table->foreignId('level_id')->constrained('levels')->onDelete('cascade');
+            $table->foreignId('level_id')->constrained('levels')->onDelete('restrict');
             $table->string('title');
             $table->string('code')->unique();
             $table->integer('units')->default(3);
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Student extends Model
 {
     use HasUuid;
+    use SoftDeletes;
     protected $fillable = [
         'uuid',
         'academic_program_id',

@@ -5,11 +5,13 @@ namespace App\Models;
 use App\Enums\InstitutionRole;
 use App\Enums\MembershipStatus;
 use App\Models\Concerns\HasUuid;
-use Illuminate\Database\Eloquent.Model;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class InstitutionMembership extends Model
 {
     use HasUuid;
+    use SoftDeletes;
 
     protected $fillable = [
         'uuid',

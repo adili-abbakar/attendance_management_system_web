@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 class Institution extends Model
 {
     use HasUuid;
+    use SoftDeletes;
 
     protected $fillable = [
         'uuid',

@@ -14,11 +14,12 @@ return new class extends Migration
         Schema::create('course_students', function (Blueprint $table) {
             $table->id();
             $table->string("uuid", 36)->unique()->after("id");
-            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
-            $table->foreignId('student_id')->constrained('students')->onDelete('cascade');
-            $table->foreignId('semester_id')->constrained('semesters')->onDelete('cascade');
+            $table->foreignId('course_id')->constrained('courses')->onDelete('restrict');
+            $table->foreignId('student_id')->constrained('students')->onDelete('restrict');
+            $table->foreignId('semester_id')->constrained('semesters')->onDelete('restrict');
             $table->enum('status', ['enrolled', 'completed', 'dropped'])->default('enrolled');
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique([
                 'course_id',

@@ -23,6 +23,7 @@ return new class extends Migration
             $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
             $table->text('address')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

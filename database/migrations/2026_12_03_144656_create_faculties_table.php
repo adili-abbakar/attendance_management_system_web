@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('faculties', function (Blueprint $table) {
             $table->id();
             $table->string("uuid", 36)->unique()->after("id");
-            $table->foreignId('institution_id')->constrained('institutions')->cascadeOnDelete();
+            $table->foreignId('institution_id')->constrained('institutions')->restrictOnDelete();
             $table->string('name');
             $table->enum('status', ['active', 'inactive'])->default('active');
             $table->timestamps();
+            $table->softDeletes();
             $table->unique(['institution_id', 'name']);
         });
     }

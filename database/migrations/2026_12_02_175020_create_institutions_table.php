@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->enum('type', ['university', 'polytechnic', 'college', 'other']);
-            $table->string('email')->unique();
-            $table->string('phone')->unique();
+            $table->string('email')->unique()->nullable();
+            $table->string('phone')->unique()->nullable();
             $table->string('state')->nullable();
             $table->string('country')->nullable();
             $table->enum('status', ['active', 'inactive', 'suspended'])->default('active');
-            $table->text('address');
+            $table->text('address')->nullable();
             $table->timestamps();
         });
     }

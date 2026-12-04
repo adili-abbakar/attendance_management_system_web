@@ -34,4 +34,9 @@ class InstitutionMembership extends Model
     {
         return $this->belongsTo(Institution::class);
     }
+
+    public function lectureSessions()
+    {
+        return $this->hasMany(LectureSession::class);
+    }
 }

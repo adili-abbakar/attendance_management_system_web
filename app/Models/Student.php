@@ -6,5 +6,35 @@ use Illuminate\Database\Eloquent\Model;
 
 class Student extends Model
 {
-    //
+    protected $fillable = [
+        'academic_program_id',
+        'admission_session_id',
+        'admission_number',
+        'name',
+        'email',
+        'phone',
+        'status',
+    ];
+
+    public function academicProgram()
+    {
+        return $this->belongsTo(AcademicProgram::class);
+    }
+
+    public function admissionSession()
+    {
+        return $this->belongsTo(AcademicSession::class, 'admission_session_id', 'id');
+    }
+
+    public function courses()
+    {
+        return $this->belongsToMany(Course::class, 'course_students')
+            ->withPivot('semester_id', 'status')
+            ->withTimestamps();
+    }
+
+    public function courseStudents()
+    {
+        return $this->hasMany(CourseStudent::class);
+    }
 }

@@ -29,4 +29,14 @@ class Institution extends Model
     {
         return $this->hasMany(InstitutionMembership::class);
     }
+
+    public function faculties()
+    {
+        return $this->hasMany(Faculty::class);
+    }
+
+    public function academicSessions()
+    {
+        return $this->hasMany(AcademicSession::class);
+    }
 }

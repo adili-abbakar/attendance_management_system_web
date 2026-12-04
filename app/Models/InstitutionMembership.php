@@ -4,11 +4,15 @@ namespace App\Models;
 
 use App\Enums\InstitutionRole;
 use App\Enums\MembershipStatus;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\HasUuid;
+use Illuminate\Database\Eloquent.Model;
 
 class InstitutionMembership extends Model
 {
+    use HasUuid;
+
     protected $fillable = [
+        'uuid',
         'user_id',
         'institution_id',
         'role',

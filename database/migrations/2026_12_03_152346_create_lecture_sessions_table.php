@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('lecture_sessions', function (Blueprint $table) {
             $table->id();
+            $table->string("uuid", 36)->unique()->after("id");
             $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
             $table->foreignId('semester_id')->constrained('semesters')->onDelete('cascade');
             $table->foreignId('institution_membership_id')->constrained('institution_memberships')->onDelete('cascade');

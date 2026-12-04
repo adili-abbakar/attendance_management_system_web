@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
+            $table->string("uuid", 36)->unique()->after("id");
             $table->foreignId('faculty_id')->constrained('faculties')->cascadeOnDelete();
             $table->string('name');
             $table->enum('status', ['active', 'inactive'])->default('active');

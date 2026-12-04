@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use App\Enums\InstitutionStatus;
+use App\Models\Concerns\HasUuid;
 use Illuminate\Database\Eloquent\Model;
 
 class Institution extends Model
 {
+    use HasUuid;
+
     protected $fillable = [
+        'uuid',
         'name',
         'type',
         'email',

@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasUuid;
 use Illuminate\Database\Eloquent\Model;
 
 class Semester extends Model
 {
+    use HasUuid;
     protected $fillable = [
+        'uuid',
         'academic_session_id',
         'name',
         'start_date',

@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('academic_programs', function (Blueprint $table) {
             $table->id();
+            $table->string("uuid", 36)->unique()->after("id");
             $table->foreignId('department_id')->constrained('departments')->onDelete('cascade');
             $table->string('name');
             $table->integer('duration')->default(4);

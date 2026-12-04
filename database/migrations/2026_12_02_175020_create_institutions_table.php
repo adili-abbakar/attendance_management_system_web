@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('institutions', function (Blueprint $table) {
             $table->id();
+            $table->string("uuid", 36)->unique()->after("id");
             $table->string('name');
             $table->enum('type', ['university', 'polytechnic', 'college', 'other']);
             $table->string('email')->unique()->nullable();

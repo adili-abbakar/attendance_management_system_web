@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Exceptions;
+
+use App\Support\Api\ErrorCode;
+use Exception;
+
+class BusinessRuleException extends Exception
+{
+    protected string $errorCode;
+
+    /**
+     * Create a new business rule exception instance.
+     *
+     * @param  string  $message  Human-readable error message
+     * @param  string  $errorCode  Application-specific error code
+     * @param  int  $httpStatus  HTTP status code
+     * @param  \Throwable|null  $previous  Previous exception
+     */
+    public function __construct(
+        string $message = 'A business rule was violated.',
+        string $errorCode = ErrorCode::INVALID_REQUEST,
+        int $httpStatus = 422,
+        ?Exception $previous = null
+    ) {
+        parent::__construct($message, $httpStatus, $previous);
+        $this->errorCode = $errorCode;
+    }
+
+    /**
+     * Get the application-specific error code.
+     *
+     * @return string
+     */
+    public function getErrorCode(): string
+    {
+        return $this->errorCode;
+    }
+}

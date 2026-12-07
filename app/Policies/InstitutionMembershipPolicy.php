@@ -125,11 +125,27 @@ class InstitutionMembershipPolicy
     }
 
     /**
+     * Determine whether the user can permanently delete a membership.
+     */
+    public function forceDelete(User $user, InstitutionMembership $institutionMembership): bool
+    {
+        return $this->isActiveSuperUser($user);
+    }
+
+    /**
      * Check whether the user has an active account.
      */
     private function isActiveUser(User $user): bool
     {
         return $user->status === AccountStatus::ACTIVE;
+    }
+
+    /**
+     * Check whether the user is an active Super User.
+     */
+    private function isActiveSuperUser(User $user): bool
+    {
+        return $user->is_super_user && $this->isActiveUser($user);
     }
 
     /**

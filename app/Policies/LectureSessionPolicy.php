@@ -88,7 +88,23 @@ class LectureSessionPolicy
             return false;
         }
 
-        return $this->isActiveInstitutionAdmin($user, $institution);
+        if ($this->isActiveInstitutionAdmin($user, $institution)) {
+            return true;
+        }
+
+        // Lecturers may update lecture sessions assigned to their
+        // active institution membership.
+        $membership = $lectureSession->institutionMembership;
+
+        if (!$membership || $membership->user_id !== $user->id) {
+            return false;
+        }
+
+        if ($membership->status !== MembershipStatus::ACTIVE->value) {
+            return false;
+        }
+
+        return $this->hasActiveInstitutionRole($user, $institution);
     }
 
     /**

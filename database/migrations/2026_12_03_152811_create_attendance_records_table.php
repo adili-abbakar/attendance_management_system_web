@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string("uuid", 36)->unique()->after("id");
             $table->foreignId('course_student_id')->constrained('course_students')->onDelete('restrict');
             $table->foreignId('lecture_session_id')->constrained('lecture_sessions')->onDelete('restrict');
-            $table->timestamps();
+            $table->timestamp('created_at')->useCurrent();
             $table->softDeletes();
 
             $table->unique([

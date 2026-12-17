@@ -3,9 +3,9 @@
 namespace App\Exceptions;
 
 use App\Support\Api\ErrorCode;
-use Exception;
+use Throwable;
 
-class BusinessRuleException extends Exception
+class BusinessRuleException extends \Exception
 {
     protected string $errorCode;
 
@@ -21,7 +21,7 @@ class BusinessRuleException extends Exception
         string $message = 'A business rule was violated.',
         string $errorCode = ErrorCode::INVALID_REQUEST,
         int $httpStatus = 422,
-        ?Exception $previous = null
+        ?Throwable $previous = null
     ) {
         parent::__construct($message, $httpStatus, $previous);
         $this->errorCode = $errorCode;

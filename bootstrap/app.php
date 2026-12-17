@@ -10,10 +10,12 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Routing\Exceptions\ThrottleRequestsException;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -55,13 +57,20 @@ return Application::configure(basePath: dirname(__DIR__))
                 return ApiResponse::notFound();
             }
 
+            // Route not found (404 from abort(404) or missing route)
+            if ($e instanceof NotFoundHttpException) {
+                return ApiResponse::notFound();
+            }
+
             // Authentication
             if ($e instanceof AuthenticationException) {
                 return ApiResponse::unauthenticated();
             }
 
-            // Authorization
-            if ($e instanceof AuthorizationException) {
+            // Authorization — Laravel 13's prepareException() converts
+            // AuthorizationException to HttpException(403) before callbacks run,
+            // so we check for HttpException with status 403.
+            if ($e instanceof AuthorizationException || ($e instanceof HttpException && $e->getStatusCode() === 403)) {
                 return ApiResponse::forbidden();
             }
 
@@ -73,7 +82,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // Validation exceptions from controller validate() calls
             if ($e instanceof ValidationException) {
                 return ApiResponse::validationFailure(
-                    $e->errors()->toArray(),
+                    $e->validator->errors()->toArray(),
                     $e->getMessage()
                 );
             }

@@ -3,9 +3,9 @@
 namespace App\Exceptions;
 
 use App\Support\Api\ErrorCode;
-use Exception;
+use Throwable;
 
-class SynchronizationException extends Exception
+class SynchronizationException extends \Exception
 {
     protected string $errorCode;
 
@@ -21,7 +21,7 @@ class SynchronizationException extends Exception
         string $message = 'A synchronization error occurred.',
         string $errorCode = ErrorCode::SYNC_CONFLICT,
         int $httpStatus = 422,
-        ?Exception $previous = null
+        ?Throwable $previous = null
     ) {
         parent::__construct($message, $httpStatus, $previous);
         $this->errorCode = $errorCode;

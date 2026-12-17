@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('institution_memberships', function (Blueprint $table) {
             $table->id();
-            $table->string("uuid", 36)->unique()->after("id");
+            $table->string("uuid", 36)->unique();
             $table->foreignId('user_id')->constrained('users')->restrictOnDelete();
             $table->foreignId('institution_id')->constrained('institutions')->restrictOnDelete();
             $table->enum('role', ['admin', 'lecturer'])->default('lecturer');

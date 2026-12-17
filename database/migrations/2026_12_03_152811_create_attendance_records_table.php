@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('attendance_records', function (Blueprint $table) {
             $table->id();
-            $table->string("uuid", 36)->unique()->after("id");
+            $table->string("uuid", 36)->unique();
             $table->foreignId('course_student_id')->constrained('course_students')->onDelete('restrict');
             $table->foreignId('lecture_session_id')->constrained('lecture_sessions')->onDelete('restrict');
             $table->timestamp('created_at')->useCurrent();

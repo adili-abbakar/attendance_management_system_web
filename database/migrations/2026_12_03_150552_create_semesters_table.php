@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('semesters', function (Blueprint $table) {
             $table->id();
-            $table->string("uuid", 36)->unique()->after("id");
+            $table->string("uuid", 36)->unique();
             $table->foreignId('academic_session_id')->constrained('academic_sessions')->onDelete('restrict');
             $table->string('name');
             $table->date('start_date')->nullable();

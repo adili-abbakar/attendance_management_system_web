@@ -10,6 +10,7 @@ class AttendanceRecord extends Model
 {
     use HasUuid;
     use SoftDeletes;
+    const UPDATED_AT = null;
     protected $fillable = [
         'uuid',
         'course_student_id',
